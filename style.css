@@ -1,0 +1,43 @@
+:root {
+  --color-background: #dce9e8;
+  --color-ocean: #286477;
+  --color-ivory: #f5ebdd;
+  --color-sand: #c49a6c;
+}
+
+body {
+  background-color: var(--color-background);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--color-ocean);
+  padding: 20px 40px;
+}
+
+header h1 {
+  color: var(--color-ivory);
+}
+
+header nav a {
+  color: var(--color-ivory);
+  text-decoration: none;
+}
+
+header nav ul {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+main {
+  margin: 30px 40px;
+}
+
+#home img {
+  width: 100%;
+  max-width: 500px;
+  height: 350px;
+  object-fit: cover;
+}
