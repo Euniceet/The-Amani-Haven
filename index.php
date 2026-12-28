@@ -14,12 +14,55 @@ $standardImages = [
 ];
 
 $superiorImages = [
-    "images/superior 1.jpg",
-    "images/superior 2.jpg",
-    "images/superior 3.jpg",
-    "images/superior 4.jpg",
-    "images/superior 5.jpg",
-    "images/superior 6.jpg",
+    "Images/superior 1.jpg",
+    "Images/superior 2.jpg",
+    "Images/superior 3.jpg",
+    "Images/superior 4.jpg",
+    "Images/superior 5.jpg",
+    "Images/superior 6.jpg",
+];
+
+$honeymoonImages = [
+    "Images/honeymoon 1.jpg",
+    "Images/honeymoon 2.jpg",
+    "Images/honeymoon 3.jpg",
+    "Images/honeymoon 4.jpg",
+    "Images/honeymoon 5.jpg",
+    "Images/honeymoon 6.jpg",
+];
+
+$diningImages = [
+    "Images/dining 1.jpg",
+    "Images/dining 2.jpg",
+    "Images/dining 3.jpg",
+    "Images/dining 4.jpg",
+    "Images/dining 5.jpg",
+    "Images/dining 6.jpg",
+];
+
+$scubadivingImages = [
+    "Images/scuba diving 1.jpg",
+    "Images/scuba diving 2.jpg",
+    "Images/scuba diving 3.jpg",
+    "Images/scuba diving 4.jpg",
+    "Images/scuba diving 5.jpg",
+];
+
+$cinemaImages = [
+    "Images/cinema 1.jpg",
+    "Images/cinema 2.jpg",
+    "Images/cinema 3.jpg",
+    "Images/cinema 4.jpg",
+    "Images/cinema 5.jpg",
+];
+
+$honeymoonerImages = [
+    "Images/honeymooner 1.jpg",
+    "Images/honeymooner 2.jpg",
+    "Images/honeymooner 3.jpg",
+    "Images/honeymooner 4.jpg",
+    "Images/honeymooner 5.jpg",
+    "Images/honeymooner 6.jpg",
 ];
 
 $currentImage = isset($_GET['image']) ? (int) $_GET['image'] : 0;
@@ -43,7 +86,7 @@ if (isset($_GET['next'])) {
 <body>
     <header>
         <h1><?= $islandName ?></h1>
-        <img src="images/amani-haven-logo.png" alt="The Amani haven hotel logo">
+        <img src="Images/amani-haven-logo.png" alt="The Amani haven hotel logo">
         <nav>
             <ul>
                 <li><a href="#home">Home</a></li>
@@ -127,7 +170,18 @@ if (isset($_GET['next'])) {
 
                 </div>
                 <div class="honeymoon">
-                    <img src="images/Honeymoon 3.jpg" alt="The honeymoon suite at Amani haven">
+                    <div class="room-preview-container">
+                        <img
+                            src="<?= $honeymoonImages[0] ?>"
+                            alt="Honeymoon suite at The Amani Haven"
+                            class="room-preview"
+                            onclick="openHoneymoonGallery()">
+
+                        <span class="gallery-label" onclick="openHoneymoonGallery()">
+                            View gallery
+                        </span>
+
+                    </div>
                     <h3>Honeymoon Suite</h3>
                     <p>A private escape with an exclusive atmosphere for couples and honemooners. </p>
                 </div>
@@ -138,22 +192,87 @@ if (isset($_GET['next'])) {
             <h2>Hotel Experiences</h2>
             <div class="experience-container">
                 <div class="experience-card">
-                    <img src="images/dining 1.jpg" alt="dinning area at Amani haven">
+                    <div class="experience-image-container">
+                        <img
+                            id="dining-image"
+                            src="<?= $diningImages[0] ?>"
+                            alt="Dining at Amani Haven">
+                        <div class="carousel-controls">
+                            <button onclick="previousDiningImage()">&#10094;</button>
+
+                            <div class="carousel-dots" id="dining-dots">
+                                <span class="active"></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            <button onclick="nextDiningImage()">&#10095;</button>
+                        </div>
+                    </div>
                     <h3>Dinning</h3>
                     <p>Enjoy intimate beachfront dinners, exquisite cuisine and unforgetable sunset moments</p>
                 </div>
                 <div class="experience-card">
-                    <img src="images/scuba diving 3.jpg" alt="couple scuba diving att Amani haven">
+                    <div class="experience-image-container">
+                        <img id="scubadiving-Image" src="<?= $scubadivingImages[0] ?>" alt="scuba diving at Amani haven">
+                        <div class="carousel-controls">
+                            <button onclick="previousScubadivingImage()">&#10094;</button>
+
+                            <div class="carousel-dots" id="scubadiving-dots">
+                                <span class="active"></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            <button onclick="nextScubadivingImage()">&#10095;</button>
+                        </div>
+                    </div>
                     <h3>Scuba diving</h3>
                     <p>Explore colorful coral reefs and discover the beauty of the islands underwater world</p>
                 </div>
                 <div class="experience-card">
-                    <img src="images/cinema 1.jpg" alt="private cinema att Amani haven">
+                    <div class="experience-image-container">
+                        <img id="cinema-image" src="<?= $cinemaImages[0] ?>" alt="Private cinema at Amani haven">
+                        <div class="carousel-controls">
+                            <button onclick="previousCinemaImage()">&#10094;</button>
+
+                            <div class="carousel-dots" id="cinema-dots">
+                                <span class="active"></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            <button onclick="nextCinemaImage()">&#10095;</button>
+                        </div>
+                    </div>
                     <h3>Cinema</h3>
                     <p>Relax with a private movie experience in a cosy setting for romantic evenings</p>
                 </div>
                 <div class="experience-card">
-                    <img src="images/honeymoon bed.jpg" alt="honeymoon bedroom at Amani haven">
+                    <div class="experience-image-container">
+                        <img id="honeymooner-image" src="<?= $honeymoonerImages[0] ?>" alt="Honeymoon at Amani haven">
+                        <div class="carousel-controls">
+                            <button onclick="previousHoneymoonerImage()">&#10094;</button>
+
+                            <div class="carousel-dots" id="honeymooner-dots">
+                                <span class="active"></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            <button onclick="nextHoneymoonerImage()">&#10095;</button>
+                        </div>
+                    </div>
                     <h3>Honeymoon</h3>
                     <p>Celebrate love with romantic surprizes, luxurious comfort and unforgettable moments together</p>
                 </div>
@@ -205,9 +324,28 @@ if (isset($_GET['next'])) {
             &#10095;
         </button>
     </div>
+
+    <div id="honeymoon-lightbox" class="lightbox">
+        <button class="close-gallery" onclick="closeHoneymoonGallery()">
+            &times;
+        </button>
+        <img id="honeymoon-gallery-image" src="" alt="Honeymmon suite">
+        <button class="gallery-prev" onclick="previousHoneymoonImage()">
+            &#10094;
+        </button>
+        <button class="gallery-next" onclick="nextHoneymoonImage()">
+            &#10095;
+        </button>
+    </div>
+
     <script>
         const standardImages = <?= json_encode($standardImages) ?>;
         const superiorImages = <?= json_encode($superiorImages) ?>;
+        const honeymoonImages = <?= json_encode($honeymoonImages) ?>;
+        const diningImages = <?= json_encode($diningImages) ?>;
+        const scubadivingImages = <?= json_encode($scubadivingImages) ?>;
+        const cinemaImages = <?= json_encode($cinemaImages) ?>;
+        const honeymoonerImages = <?= json_encode($honeymoonerImages) ?>;
     </script>
     <script src="script.js"></script>
 </body>
